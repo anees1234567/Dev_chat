@@ -1,17 +1,10 @@
 const express=require("express")
 const Router=express.Router()
-const {}=require("../Controller/userController")
+const {getAlluser}=require("@controller/userController")
 
 
-Router.get("/getAllUser",(req,res)=>{
-    
-})
-Router.post("/createUser",(req,res)=>{
+Router.get("/getAllUser",getAlluser)
 
-})
-Router.post("/deleteUser",(req,res)=>{
-
-})
 
 
 

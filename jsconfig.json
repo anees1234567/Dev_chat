@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["src/*"],
+      "@models/*": ["src/Models/*"],
+      "@routes/*": ["src/routes/*"],
+      "@controller/*": ["src/Controller/*"],
+      "@services/*": ["src/services/*"],
+      "@middlewares/*": ["src/Middleware/*"],
+      "@config/*": ["src/config/*"]
+    }
+  },
+  "include": ["src"]
+}

@@ -12,6 +12,17 @@
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
+    "module-alias": "^2.2.3",
     "mongoose": "^8.17.1"
+  },
+   "_moduleAliases": {
+    "@": "./src",
+    "@models": "src/Models",
+    "@routes": "src/routes",
+    "@controller":"src/Controller",
+    "@services":"src/services",
+    "@middlewares":"src/Middleware",
+    "@config":"src/config"
   }
+  
 }
