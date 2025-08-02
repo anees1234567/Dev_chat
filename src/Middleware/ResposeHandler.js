@@ -1,10 +1,11 @@
 
 function responseHandler(req, res, next) {
-  res.success = function(data, message = 'Operation successful') {
-    res.status(200).json({
-      success: true,
-      message: message,
-      data: data,
+  res.success = function(code ,data, message ) {
+    res.status(code).json({
+      response: data,
+      responseIndicator:"success",
+      statusCode: code,
+      responseMessage:message||"'Operation successful'"
     });
   };
   next();

@@ -6,5 +6,8 @@ const {getAlluser}=require("@controller/userController")
 Router.get("/getAllUser",getAlluser)
 
 
+module.exports=Router
+
+
 
 
