@@ -11,18 +11,20 @@ const UserRoutes=require("@routes/userRoutes")
 
 const app=express()
 connectDB()
-
+console.log("cores is breaking")
 app.use(cors())
 app.use(express.json());
 app.use(ResponseHandlerMiddleware)
 
 app.use("/user",UserRoutes)
+app.use((req,res,next)=>{
+    const error=new Error("No valid routes present")
+    error.statusCode=404
+    next(error)
+})
 
-app.use((req, res) => {
-    res.send(404,null,"No Routes Found")
-});
+
 app.use(ErrorHandlerMiddleware)
-
 app.listen(PORT,()=>{
     console.log(`server is listening at. the port ${PORT} on ${HOST}`)
 })

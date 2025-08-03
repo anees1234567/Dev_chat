@@ -31,15 +31,18 @@ async function getUserByIdService(userId) {
 // Create a new user
 async function createUserService(userData) {
   try {
-    // Implement input validation (e.g., check for valid email, strong password)
-    // Consider using a library like Joi or express-validator for robust validation
-
+    console.log(userData)
     const newUser = new User(userData); // Create a new user instance
     const savedUser = await newUser.save(); // Save the user to the database
     return savedUser;
   } catch (error) {
     console.error("Error creating user:", error);
-    throw new Error("Failed to create user.");
+    if(error.code==11000){
+        throw new Error("Duplicates Entries not allowed.");
+    }else{
+
+        throw new Error("Failed to create user.");
+    }
   }
 }
 
@@ -50,7 +53,9 @@ async function updateUserService(userId, userData) {
       new: true, // Return the updated document
     });
     if (!updatedUser) {
-      throw new Error("User not found for update.");
+      const error=new  Error("User not found for update.");
+      error.statusCode=400
+      throw error
     }
     return updatedUser;
   } catch (error) {
@@ -64,7 +69,9 @@ async function deleteUserService(userId) {
   try {
     const deletedUser = await User.findByIdAndDelete(userId); // Delete user by ID
     if (!deletedUser) {
-      throw new Error("User not found for deletion.");
+        const error=new Error("User not found for deletion.")
+        error.statuscode=400;
+        throw error      
     }
     return deletedUser;
   } catch (error) {

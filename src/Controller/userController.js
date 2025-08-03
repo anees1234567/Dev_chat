@@ -2,10 +2,10 @@
 const userService=require("@services/userService")
 
 
-async function getAlluser(req,res){
+async function getAlluser(req,res,next){
    try {
       const result=await userService.getAllUsersService()
-      res.send(200,data,"details fetched successfully")
+      res.success(200,result,"details fetched successfully")
    } catch (error) {
      next(error)
    }
@@ -24,20 +24,29 @@ async function getUserById(req, res, next) {
 
 async function createUser(req,res,next){
     try{
+        if(req.body?.id){
+            const result =await userService?.updateUserService(req.body)
+            res.send(200,result,"user Updated succefully")
+        }
         const result = await userService?.createUserService(req.body)
-        res.send(200,result,"User created succsfully")
+        res.success(200,result,"User created succsfully")
     }catch(error){
         next(error)
     }
 }
 
-
-
-
-
-
+async function deleteUser(req,res,next){
+    try {
+        const userId=req.params.id
+        const result=await userService?.deleteUserService(userId)
+        res.send(200,result,"deleted succesfully")
+    } catch (error) {
+        next(error)
+    }
+}
 module.exports={
     getAlluser,
     getUserById,
     createUser,
+    deleteUser
 }

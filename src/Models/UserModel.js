@@ -36,4 +36,4 @@ userSchema.index({ email: 1 }, { unique: true });
 
 // Create and export model
 const User = mongoose.model("User", userSchema);
-export default User;
+module.exports= User;
