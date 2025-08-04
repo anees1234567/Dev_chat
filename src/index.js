@@ -11,7 +11,6 @@ const UserRoutes=require("@routes/userRoutes")
 
 const app=express()
 connectDB()
-console.log("cores is breaking")
 app.use(cors())
 app.use(express.json());
 app.use(ResponseHandlerMiddleware)
