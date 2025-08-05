@@ -6,7 +6,7 @@ console.log("insde router")
 Router.get("/getAllUser",getAlluser)
 Router.post("/createUser",createUser)
 Router.post("/getUserById/:id",getUserById)
-Router.delete("/deleteUser",deleteUser)
+Router.delete("/deleteUser/:id",deleteUser)
 
 module.exports=Router
 

@@ -26,10 +26,13 @@ async function createUser(req,res,next){
     try{
         if(req.body?.id){
             const result =await userService?.updateUserService(req.body)
-            res.send(200,result,"user Updated succefully")
+            res.success(200,result,"user Updated succefully")
+        }else{
+            
+            console.log("create  is called")
+            const result = await userService?.createUserService(req.body)
+            res.success(200,result,"User created succsfully")
         }
-        const result = await userService?.createUserService(req.body)
-        res.success(200,result,"User created succsfully")
     }catch(error){
         next(error)
     }
@@ -39,7 +42,7 @@ async function deleteUser(req,res,next){
     try {
         const userId=req.params.id
         const result=await userService?.deleteUserService(userId)
-        res.send(200,result,"deleted succesfully")
+        res.success(200,result,"deleted succesfully")
     } catch (error) {
         next(error)
     }

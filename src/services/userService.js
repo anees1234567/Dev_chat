@@ -1,5 +1,6 @@
 // services/userService.js
 
+const NotFoundError = require("@/utility/NotFoundError");
 const User = require("@models/UserModel"); 
 
 // Get all users
@@ -40,27 +41,32 @@ async function createUserService(userData) {
     if(error.code==11000){
         throw new Error("Duplicates Entries not allowed.");
     }else{
-
         throw new Error("Failed to create user.");
     }
   }
 }
 
 // Update a user by ID
-async function updateUserService(userId, userData) {
+async function updateUserService(userData) {
   try {
-    const updatedUser = await User.findByIdAndUpdate(userId, userData, {
-      new: true, // Return the updated document
+    const body={
+        name:userData?.name,
+    }
+    const updatedUser = await User.findByIdAndUpdate(userData?.id, body, {
+      new: true, 
+      runValidators:false
     });
     if (!updatedUser) {
-      const error=new  Error("User not found for update.");
-      error.statusCode=400
-      throw error
+      throw new NotFoundError("User not found for update.");
     }
     return updatedUser;
   } catch (error) {
     console.error("Error updating user:", error);
-    throw new Error("Failed to update user.");
+    if(error instanceof NotFoundError){
+        throw error
+    }else{
+        throw new Error("Failed to update user.");
+    }
   }
 }
 
@@ -69,14 +75,17 @@ async function deleteUserService(userId) {
   try {
     const deletedUser = await User.findByIdAndDelete(userId); // Delete user by ID
     if (!deletedUser) {
-        const error=new Error("User not found for deletion.")
-        error.statuscode=400;
-        throw error      
+        throw new NotFoundError(`User not found for deletion.`); 
     }
     return deletedUser;
   } catch (error) {
+
     console.error("Error deleting user:", error);
-    throw new Error("Failed to delete user.");
+    if(error instanceof NotFoundError){
+        throw error
+    }else{
+        throw new Error("Failed to delete user.");
+    }
   }
 }
 

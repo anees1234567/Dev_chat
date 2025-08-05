@@ -22,7 +22,8 @@
     "@controller":"src/Controller",
     "@services":"src/services",
     "@middlewares":"src/Middleware",
-    "@config":"src/config"
+    "@config":"src/config",
+    "@utility":"src/utility"
   }
   
 }
