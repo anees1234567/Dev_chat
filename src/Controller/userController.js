@@ -1,9 +1,11 @@
 
 const userService=require("@services/userService")
+const generateToken=require("@utility/auth")
 
 
 async function getAlluser(req,res,next){
    try {
+   
       const result=await userService.getAllUsersService()
       res.success(200,result,"details fetched successfully")
    } catch (error) {
@@ -23,17 +25,24 @@ async function getUserById(req, res, next) {
 }
 
 async function createUser(req,res,next){
-    try{
+    try{    
         if(req.body?.id){
             const result =await userService?.updateUserService(req.body)
-            res.success(200,result,"user Updated succefully")
+            res.success(200,{name:result.name},"user Updated succesfully")
         }else{
-            
-            console.log("create  is called")
             const result = await userService?.createUserService(req.body)
-            res.success(200,result,"User created succsfully")
+            res.success(200,{name:result.name},"User created succsfully")
         }
     }catch(error){
+        next(error)
+    }
+}
+
+async function loginUser(req,res,next){
+    try {
+        const result=await generateToken(req,res)
+        res.success(200,result,"login succesfully")
+    } catch (error) {
         next(error)
     }
 }
@@ -51,5 +60,6 @@ module.exports={
     getAlluser,
     getUserById,
     createUser,
-    deleteUser
+    deleteUser,
+    loginUser
 }

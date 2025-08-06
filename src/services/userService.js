@@ -1,6 +1,6 @@
 // services/userService.js
 
-const NotFoundError = require("@/utility/NotFoundError");
+const { NotFoundError } = require("@/utility/errors");
 const User = require("@models/UserModel"); 
 
 // Get all users
@@ -18,9 +18,7 @@ async function getUserByIdService(userId) {
   try {
     const user = await User.findById(userId); // Find user by ID
     if (!user) {
-        const error = new Error("User not found.");
-        error.statusCode = 404; // Add a status code to the error object
-        throw error;
+        throw new NotFoundError("No user found")
     }
     return user;
   } catch (error) {
@@ -32,8 +30,8 @@ async function getUserByIdService(userId) {
 // Create a new user
 async function createUserService(userData) {
   try {
-    console.log(userData)
-    const newUser = new User(userData); // Create a new user instance
+    const newUser = new User(userData);
+    newUser.password=await newUser.hashpassword();
     const savedUser = await newUser.save(); // Save the user to the database
     return savedUser;
   } catch (error) {
