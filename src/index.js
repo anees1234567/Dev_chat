@@ -8,6 +8,7 @@ const ResponseHandlerMiddleware=require("@middlewares/ResposeHandler")
 const ErrorHandlerMiddleware=require("@middlewares/ErrorHandler")
 const authorisationMiddleware=require("@middlewares/Authorisation")
 const UserRoutes=require("@routes/userRoutes")
+const ActivityRoute=require("@routes/ActivityRoutes")
 const { NotFoundError } = require("@/utility/errors");
 const cookieparser=require("cookie-parser")
 
@@ -21,6 +22,7 @@ app.use(cookieparser())
 app.use(authorisationMiddleware)
 
 app.use("/user",UserRoutes)
+app.use("/activity",ActivityRoute)
 app.use((req,res,next)=>{
     const error=new NotFoundError("No valid routes present")
     next(error)
