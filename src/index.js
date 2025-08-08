@@ -20,9 +20,10 @@ app.use(express.json());
 app.use(ResponseHandlerMiddleware)
 app.use(cookieparser())
 app.use(authorisationMiddleware)
-
+// Route handler middlewares
 app.use("/user",UserRoutes)
 app.use("/activity",ActivityRoute)
+
 app.use((req,res,next)=>{
     const error=new NotFoundError("No valid routes present")
     next(error)

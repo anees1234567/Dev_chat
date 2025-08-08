@@ -1,7 +1,6 @@
 const { sendConnectionRequestController, CancelRequestController, acceptRequestController, showAllRequestController } = require("@/Controller/ActivityController")
 const express=require("express")
 const Router=express.Router()
-const {activityValidator}=require("@utility/validators")
 
 
 
