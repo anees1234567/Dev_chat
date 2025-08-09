@@ -1,6 +1,7 @@
 
 require("module-alias/register")
 const express=require("express")
+const http = require("http")
 const cors=require("cors")
 const connectDB=require("@config/Database")
 const {HOST,PORT}=require("@config/index")
@@ -11,6 +12,7 @@ const UserRoutes=require("@routes/userRoutes")
 const ActivityRoute=require("@routes/ActivityRoutes")
 const { NotFoundError } = require("@/utility/errors");
 const cookieparser=require("cookie-parser")
+const {initSocket }=require("@socket/index")
 
 
 const app=express()
@@ -31,7 +33,9 @@ app.use((req,res,next)=>{
 
 
 app.use(ErrorHandlerMiddleware)
-app.listen(PORT,()=>{
+const server = http.createServer(app)
+initSocket(server)
+server.listen(PORT,()=>{
     console.log(`server is listening at. the port ${PORT} on ${HOST}`)
 })
 

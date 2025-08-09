@@ -9,7 +9,8 @@
       "@services/*": ["src/services/*"],
       "@middlewares/*": ["src/Middleware/*"],
       "@config/*": ["src/config/*"],
-      "@utility/*":["src/utility/*"]
+      "@utility/*":["src/utility/*"],
+      "@socket/*":["src/socket/*"]
     }
   },
   "include": ["src"]
