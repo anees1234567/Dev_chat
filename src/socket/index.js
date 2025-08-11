@@ -44,7 +44,7 @@ async function initSocket(server) {
             socket.emit('message', JSON.parse(msg));
           });
          await redisClient.del(`messages:${userId}`);
-        socket.on("message", async (data) => {
+         socket.on("message", async (data) => {
             console.log("Received message:", data);
             redisClient.set(`user:${socket.user._id}`, socket.id)
             // Save message to Redis
