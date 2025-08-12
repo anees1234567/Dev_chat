@@ -4,7 +4,7 @@ const express=require("express")
 const http = require("http")
 const cors=require("cors")
 const connectDB=require("@config/Database")
-const connectRedis=require("@config/Redis")
+const {ConnectRedis}=require("@config/Redis")
 const {HOST,PORT}=require("@config/index")
 const ResponseHandlerMiddleware=require("@middlewares/ResposeHandler")
 const ErrorHandlerMiddleware=require("@middlewares/ErrorHandler")
@@ -19,7 +19,7 @@ const {initSocket }=require("@socket/index")
 
 const app=express()
 connectDB()
-connectRedis()
+ConnectRedis()
 
 app.use(cors())
 app.use(express.json());
@@ -29,6 +29,7 @@ app.use(authorisationMiddleware)
 // Route handler middlewares
 app.use("/user",UserRoutes)
 app.use("/activity",ActivityRoute)
+app.use("/payment",)
 
 app.use((req,res,next)=>{
     const error=new NotFoundError("No valid routes present")
