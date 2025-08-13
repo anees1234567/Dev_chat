@@ -11,6 +11,7 @@ const ErrorHandlerMiddleware=require("@middlewares/ErrorHandler")
 const authorisationMiddleware=require("@middlewares/Authorisation")
 const UserRoutes=require("@routes/userRoutes")
 const ActivityRoute=require("@routes/ActivityRoutes")
+const PaymentRoutes =require("@routes/PaymentRoutes")
 const { NotFoundError } = require("@/utility/errors");
 const cookieparser=require("cookie-parser")
 const {initSocket }=require("@socket/index")
@@ -29,7 +30,7 @@ app.use(authorisationMiddleware)
 // Route handler middlewares
 app.use("/user",UserRoutes)
 app.use("/activity",ActivityRoute)
-app.use("/payment",)
+app.use("/payment",PaymentRoutes)
 
 app.use((req,res,next)=>{
     const error=new NotFoundError("No valid routes present")
